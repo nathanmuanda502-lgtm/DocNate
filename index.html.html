@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NateDoc – Espace médecins</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f7f6;--card:#fff;--ink:#12302f;--mute:#5b7473;--line:#d3e0de;--c1:#c62828;--c2:#e65100;--c3:#b58900;--c4:#2e7d32;--accent:#0b6e6a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f1f;--card:#143030;--ink:#e6f2f0;--mute:#8fb0ad;--line:#26504d;--c1:#ff6b63;--c2:#ff9a52;--c3:#e8c13c;--c4:#6fcf76;--accent:#4fd1c5}}
+:root[data-theme="dark"]{--bg:#0d1f1f;--card:#143030;--ink:#e6f2f0;--mute:#8fb0ad;--line:#26504d;--c1:#ff6b63;--c2:#ff9a52;--c3:#e8c13c;--c4:#6fcf76;--accent:#4fd1c5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 10px}
+p.sub{margin:0 0 16px;color:var(--mute)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.auth{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--card);border:2px solid var(--line);border-left:10px solid var(--k);border-radius:6px;padding:12px 14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.tile[aria-pressed=true]{border-color:var(--k);box-shadow:0 0 0 2px var(--k)}
+.tile b{display:block;font-size:2.2rem;line-height:1.1;color:var(--k)}
+.tile span{color:var(--mute);font-size:.9rem}
+.bar,.form,.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:16px}
+.box{display:grid;gap:10px;align-content:start;margin:0}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden;display:flex;margin:8px 0}
+.track i{display:block;height:100%;background:var(--k)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mute);gap:3px}
+label.ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+input,select,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:8px 10px}
+input[type=checkbox]{width:20px;height:20px}
+button.go{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700;cursor:pointer}
+button.sm{padding:5px 9px;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.alert{margin:0;font-weight:700;color:var(--c1)}
+.note{font-size:.85rem;color:var(--mute);margin-top:14px}
+.list{display:grid;gap:8px}
+.p{display:grid;grid-template-columns:8px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.p>i{align-self:stretch;background:var(--k);border-radius:4px}
+.p small{color:var(--mute)}
+.p.mine{box-shadow:0 0 0 2px var(--accent)}
+.act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.empty{padding:24px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:6px}
+.dos{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:10px}.dos textarea{width:100%}.dos ul{margin:6px 0;padding-left:20px}.dos li{margin-bottom:4px}
+@media (max-width:560px){.p{grid-template-columns:8px 1fr}.act{grid-column:2;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<section id="acc">
+  <h1>NateDoc</h1>
+  <p class="sub">Espace médecins : inscrivez-vous comme médecin pour prendre en charge des patients, suivre leur gravité et rédiger traitements et ordonnances.</p>
+  <div class="auth">
+    <form class="box" id="log">
+      <h2>Connexion</h2>
+      <label>Numéro d’ordre<input id="ln" required autocomplete="username"></label>
+      <label>Mot de passe<input id="lp" type="password" required autocomplete="current-password"></label>
+      <button class="go" type="submit">Se connecter</button>
+      <p class="alert" id="m2" role="alert"></p>
+    </form>
+    <form class="box" id="reg">
+      <h2>Inscription d’un médecin</h2>
+      <label>Nom complet<input id="rm" required maxlength="50" placeholder="Ex. Ilunga Mukendi"></label>
+      <label>Spécialité<select id="rs"><option>Médecine générale</option><option>Urgentiste</option><option>Chirurgie</option><option>Pédiatrie</option><option>Gynécologie-obstétrique</option><option>Médecine interne</option><option>Réanimation</option></select></label>
+      <label>Numéro d’ordre<input id="rn" required maxlength="30"></label>
+      <label>Mot de passe (6 caractères minimum)<input id="rp" type="password" minlength="6" required autocomplete="new-password"></label>
+      <button class="go" type="submit">Créer mon compte médecin</button>
+      <p class="alert" id="m1" role="alert"></p>
+    </form>
+  </div>
+  <p class="note">Les comptes et les patients sont enregistrés dans ce navigateur uniquement. Cette version est une démonstration : le numéro d’ordre n’est pas vérifié et il n’y a pas de serveur sécurisé. Pour un usage réel à l’hôpital, il faut un système avec base de données protégée.</p>
+</section>
+
+<section id="app" hidden>
+  <div class="top">
+    <div><h1>NateDoc · Suivi des patients</h1><div class="sub" id="who" style="margin:0"></div></div>
+    <button class="sm" id="out" type="button">Se déconnecter</button>
+  </div>
+  <div class="tiles" id="tiles" role="group" aria-label="Filtrer par niveau de gravité"></div>
+  <form class="form" id="f">
+    <div class="row">
+      <label>Nom du patient<input id="n" required maxlength="40" placeholder="Ex. Mbuyi Kalala"></label>
+      <label>Âge<input id="a" type="number" min="0" max="120" style="width:90px" required></label>
+      <label>Service<select id="s"><option>Urgences</option><option>Médecine</option><option>Chirurgie</option><option>Pédiatrie</option><option>Maternité</option><option>Soins intensifs</option></select></label>
+      <label>Gravité<select id="g"></select></label>
+      <label class="ck"><input type="checkbox" id="pc" checked>Je prends en charge ce patient</label>
+      <button class="go" type="submit">Ajouter le patient</button>
+    </div>
+  </form>
+  <div class="row" style="margin-bottom:10px">
+    <label style="flex:1;min-width:200px">Rechercher<input id="q" type="search" placeholder="Nom ou service"></label>
+    <label>Afficher<select id="fm"><option value="all">Tous les patients</option><option value="mine">Mes patients</option><option value="none">Non assignés</option></select></label>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+</main>
+
+<script>
+var L=[{id:1,nom:"Critique",d:"Danger immédiat",v:"var(--c1)"},{id:2,nom:"Grave",d:"À voir en moins de 30 min",v:"var(--c2)"},{id:3,nom:"Modéré",d:"Surveillance",v:"var(--c3)"},{id:4,nom:"Léger",d:"Peut attendre",v:"var(--c4)"}];
+var KEY="hopital-site",S,me=null,filtre=0,ouvert=null;
+function seed(){return[{i:1,n:"Patient exemple A",a:67,s:"Soins intensifs",g:1,t:1},{i:2,n:"Patient exemple B",a:34,s:"Urgences",g:2,t:2},{i:3,n:"Patient exemple C",a:8,s:"Pédiatrie",g:3,t:3},{i:4,n:"Patient exemple D",a:29,s:"Maternité",g:4,t:4}]}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.docs)S={docs:[],P:seed(),cap:20};
+try{me=sessionStorage.getItem("me")}catch(e){}
+function $(x){return document.getElementById(x)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function doc(id){return S.docs.filter(function(d){return d.id==id})[0]}
+function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+$("g").innerHTML=L.map(function(l){return'<option value="'+l.id+'">'+l.id+' – '+l.nom+'</option>'}).join("");$("g").value="3";
+
+$("reg").onsubmit=function(e){e.preventDefault();var num=$("rn").value.trim();
+  if(S.docs.some(function(d){return d.num===num})){$("m1").textContent="Ce numéro d’ordre est déjà inscrit. Connectez-vous à gauche.";return}
+  var id=String(Date.now());
+  sha($("rp").value+id).then(function(h){S.docs.push({id:id,nom:$("rm").value.trim(),spec:$("rs").value,num:num,h:h});save();$("reg").reset();$("m1").textContent="";login(id)}).catch(function(){$("m1").textContent="Inscription impossible dans ce navigateur."})};
+$("log").onsubmit=function(e){e.preventDefault();var d=S.docs.filter(function(x){return x.num===$("ln").value.trim()})[0];
+  if(!d){$("m2").textContent="Numéro d’ordre inconnu. Inscrivez-vous à droite.";return}
+  sha($("lp").value+d.id).then(function(h){if(h===d.h){$("log").reset();$("m2").textContent="";login(d.id)}else $("m2").textContent="Mot de passe incorrect."})};
+function login(id){me=id;try{sessionStorage.setItem("me",id)}catch(e){}show()}
+$("out").onclick=function(){me=null;ouvert=null;try{sessionStorage.removeItem("me")}catch(e){}show()};
+function show(){var d=me&&doc(me);if(!d)me=null;$("acc").hidden=!!d;$("app").hidden=!d;if(d)render();window.scrollTo(0,0)}
+
+function dossier(p){var o=p.or||[];
+return'<div class="dos"><label>Traitement convenable<textarea data-t="'+p.i+'" rows="3" placeholder="Ex. Repos, perfusion, surveillance toutes les 4 h">'+esc(p.tr||"")+'</textarea></label>'
++'<div><b>Ordonnance de '+esc(p.n)+'</b>'+(o.length?'<ul>'+o.map(function(m,k){return'<li>'+esc(m.m)+' – '+esc(m.d)+' – '+esc(m.u)+' <button class="sm" data-r="'+p.i+':'+k+'">Retirer</button></li>'}).join("")+'</ul>':'<p class="sub">Aucun médicament prescrit.</p>')
++'<div class="row"><label>Médicament<input class="fm" placeholder="Ex. Paracétamol 500 mg"></label><label>Posologie<input class="fp" placeholder="Ex. 1 comprimé 3 fois par jour"></label><label>Durée<input class="fd" placeholder="Ex. 5 jours" style="width:120px"></label><button class="go sm" type="button" data-a="'+p.i+'">Ajouter à l’ordonnance</button></div></div></div>'}
+
+function render(){
+  var P=S.P,q=$("q").value.toLowerCase(),fm=$("fm").value,d=doc(me);if(!d)return;
+  var nm=P.filter(function(p){return p.m==me}).length;
+  $("who").textContent="Dr "+d.nom+" · "+d.spec+" · "+nm+" patient(s) pris en charge";
+  $("tiles").innerHTML=L.map(function(l){var c=P.filter(function(p){return p.g===l.id}).length;
+    return'<button class="tile" style="--k:'+l.v+'" data-f="'+l.id+'" aria-pressed="'+(filtre===l.id)+'"><b>'+c+'</b>'+l.nom+'<br><span>'+l.d+'</span></button>'}).join("");
+  var v=P.filter(function(p){return(!filtre||p.g===filtre)&&(fm==="all"||(fm==="mine"?p.m==me:!p.m))&&(p.n+" "+p.s).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return a.g-b.g||a.t-b.t});
+  $("list").innerHTML=v.length?v.map(function(p){var l=L[p.g-1],o=p.m&&doc(p.m),mine=p.m==me,free=!p.m;
+    var who=o?'Pris en charge par Dr '+esc(o.nom)+' ('+esc(o.spec)+')':'Non assigné';
+    return'<div class="p'+(mine?' mine':'')+'" style="--k:'+l.v+'"><i></i><div><b>'+esc(p.n)+'</b>, '+p.a+' ans<br><small>'+esc(p.s)+' · '+l.nom+'<br>'+who+'</small>'+(p.tr?'<br><small>Traitement : '+esc(p.tr.length>90?p.tr.slice(0,90)+'…':p.tr)+'</small>':'')+(p.or&&p.or.length?'<br><small>Ordonnance : '+p.or.length+' médicament(s)</small>':'')+'</div><div class="act"><select data-c="'+p.i+'" aria-label="Changer la gravité de '+esc(p.n)+'">'+L.map(function(x){return'<option value="'+x.id+'"'+(x.id===p.g?' selected':'')+'>'+x.id+' – '+x.nom+'</option>'}).join("")+'</select>'
+    +(free?'<button class="sm go" data-pc="'+p.i+'">Prendre en charge</button>':'')
+    +(mine?'<button class="sm" data-o="'+p.i+'" aria-expanded="'+(ouvert==p.i)+'">'+(ouvert==p.i?'Fermer le dossier':'Dossier médical')+'</button><button class="sm" data-li="'+p.i+'">Libérer</button>':'')
+    +((free||mine)?'<button class="sm" data-d="'+p.i+'">Sortie</button><button class="sm" data-x="'+p.i+'">Supprimer</button>':'')
+    +'</div>'+(mine&&ouvert==p.i?dossier(p):'')+'</div>'}).join(""):'<div class="empty">Aucun patient à afficher avec ces filtres.</div>';
+  save();
+}
+function mod(id,fn){S.P.forEach(function(p){if(p.i==id)fn(p)});render()}
+$("f").addEventListener("submit",function(e){e.preventDefault();
+  S.P.push({i:Date.now(),n:$("n").value.trim(),a:+$("a").value,s:$("s").value,g:+$("g").value,t:Date.now(),m:$("pc").checked?me:null});
+  $("n").value="";$("a").value="";render();$("n").focus()});
+$("q").addEventListener("input",render);$("fm").addEventListener("change",render);
+$("tiles").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;var f=+b.dataset.f;filtre=filtre===f?0:f;render()});
+$("list").addEventListener("change",function(e){var t=e.target.dataset;
+  if(t.c)mod(t.c,function(p){p.g=+e.target.value});
+  else if(t.t){S.P.forEach(function(p){if(p.i==t.t&&p.m==me)p.tr=e.target.value.trim()});save()}});
+$("list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+  if(d.pc)mod(d.pc,function(p){if(!p.m)p.m=me});
+  else if(d.li)mod(d.li,function(p){if(p.m==me)p.m=null});
+  else if(d.o){ouvert=ouvert==d.o?null:d.o;render()}
+  else if(d.d||d.x){if(d.d&&!confirm("Confirmer la sortie de ce patient ?"))return;var id=d.d||d.x;S.P=S.P.filter(function(p){return!(p.i==id&&(!p.m||p.m==me))});render()}
+  else if(d.a){var box=b.closest(".dos"),m=box.querySelector(".fm"),po=box.querySelector(".fp"),du=box.querySelector(".fd");if(!m.value.trim()){m.focus();return}
+    mod(d.a,function(p){if(p.m==me)(p.or=p.or||[]).push({m:m.value.trim(),d:po.value.trim()||"posologie à préciser",u:du.value.trim()||"durée à préciser"})})}
+  else if(d.r){var s=d.r.split(":");mod(s[0],function(p){if(p.m==me&&p.or)p.or.splice(+s[1],1)})}});
+show();
+</script>
+</body>
+</html>
